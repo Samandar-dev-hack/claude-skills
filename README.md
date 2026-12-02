@@ -38,7 +38,8 @@ mramor-frontend/
 └── reference/
     ├── components.md         ← ui.tsx komponentlari ro'yxati
     ├── design-tokens.md      ← ranglar, glass/gold-gel, kompyuter rejimi
-    └── patterns.md           ← sahifa, ma'lumot olish/saqlash, o'chirish tugmasi namunalari
+    ├── patterns.md           ← sahifa va menyular, ma'lumot olish/saqlash, o'chirish tugmasi namunalari
+    └── screens.md            ← Usta ilovasi, kompyuter panellari, xarita, PDF, rasm, Login
 ```
 
 `SKILL.md` boshi har doim shunday bo'ladi:
