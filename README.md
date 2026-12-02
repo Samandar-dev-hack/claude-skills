@@ -1,0 +1,108 @@
+# Claude skillarim
+
+Bu repoda Claude Code uchun yozilgan skillarim saqlanadi.
+
+| Skill | Nima qiladi |
+|---|---|
+| [`mramor-frontend`](skills/mramor-frontend/SKILL.md) | Tokzor Mramor web ilovasining (`apps/web`) ekranlarini loyihaning o'z uslubida qurish: komponentlar, ranglar, rollar, o'zbekcha matn, tekshirish |
+
+---
+
+## Skill nima?
+
+**Skill** — Claude uchun yozilgan "yo'riqnoma papkasi". Ichida `SKILL.md` fayli bo'ladi. Claude ishni
+boshlashdan oldin shu faylni o'qiydi va qoidalarga amal qiladi. Masalan, "o'chirish tugmasini chiroyli
+qil" desangiz, Claude `mramor-frontend` skillini o'qiydi va loyihadagi tayyor `askConfirm` oynasidan
+foydalanadi, yangi narsa o'ylab topmaydi.
+
+Oddiy qilib aytganda: yangi ishchiga beriladigan **"bizda shunday qilinadi"** varag'i. Faqat bu varaqni
+Claude o'qiydi.
+
+## Skill qanday ishlaydi (3 bosqich)
+
+1. **Har doim:** Claude faqat skillning `name` va `description` qatorlarini ko'radi (tepadagi `---`
+   orasidagi qism). Bu juda qisqa, joy egallamaydi.
+2. **Kerak bo'lganda:** so'rovingiz `description`ga mos kelsa, Claude butun `SKILL.md`ni o'qiydi.
+   Yoki o'zingiz chaqirasiz: `/mramor-frontend`.
+3. **Yana chuqurroq kerak bo'lsa:** `SKILL.md` ichidagi havolalar orqali `reference/` papkasidagi
+   fayllarni o'qiydi. Kerak bo'lmasa, ularni umuman ochmaydi.
+
+Shuning uchun `SKILL.md` qisqa (500 qatordan kam) bo'ladi, batafsil ma'lumot esa alohida fayllarga
+ko'chiriladi.
+
+## Skill tuzilishi
+
+```
+mramor-frontend/
+├── SKILL.md                  ← majburiy: asosiy qoidalar va boshqa fayllarga havola
+└── reference/
+    ├── components.md         ← ui.tsx komponentlari ro'yxati
+    ├── design-tokens.md      ← ranglar, glass/gold-gel, kompyuter rejimi
+    └── patterns.md           ← sahifa, ma'lumot olish/saqlash, o'chirish tugmasi namunalari
+```
+
+`SKILL.md` boshi har doim shunday bo'ladi:
+
+```yaml
+---
+name: mramor-frontend          # kichik harf, raqam, chiziqcha; 64 belgigacha
+description: Nima qiladi va QACHON ishlatiladi. Claude shu qatorga qarab skillni tanlaydi.
+---
+```
+
+**`description` eng muhim qator.** Unda 2 narsa bo'lishi kerak:
+- skill **nima qiladi** ("Builds and changes screens of the Tokzor Mramor web app…");
+- **qachon** ishlatiladi, foydalanuvchi aytadigan so'zlar bilan ("ekran", "tugma", "chiroyli qil"…).
+
+## Skill qayerda turadi
+
+| Joy | Yo'l | Kim ishlatadi |
+|---|---|---|
+| Loyiha ichida | `<loyiha>/.claude/skills/<nomi>/SKILL.md` | shu loyihada ishlagan hamma (gitga yuklanadi) |
+| Shaxsiy | `~/.claude/skills/<nomi>/SKILL.md` (Windows: `C:\Users\<siz>\.claude\skills\`) | faqat siz, hamma loyihalarda |
+
+`mramor-frontend` hozir ikkala joyda bor:
+- `Abdulaziz1224/tokzor-mramor` repozitoriyasida: `.claude/skills/mramor-frontend/` (asosiy nusxa);
+- shu repoda: `skills/mramor-frontend/` (shaxsiy zaxira nusxa).
+
+## O'rnatish
+
+Loyihada allaqachon bor. Boshqa kompyuterda yoki boshqa loyihada ishlatish uchun papkani nusxalang:
+
+```bash
+git clone https://github.com/Samandar-dev-hack/claude-skills.git
+cp -r claude-skills/skills/mramor-frontend ~/.claude/skills/
+```
+
+Keyin Claude Code'ni qayta oching. Skill ro'yxatda paydo bo'ladi, `/mramor-frontend` bilan chaqiriladi.
+
+## Yangi skill yozish tartibi
+
+1. **Avval Claude bilan oddiy ishlang.** Unga qayta-qayta nima tushuntirayotganingizni yozib boring.
+   Skillga aynan shu narsa kiradi.
+2. **Papka oching:** `.claude/skills/<nomi>/SKILL.md`.
+3. **`description`ni yozing:** nima qiladi + qachon ishlatiladi. Uchinchi shaxsda yozing ("Builds…",
+   "Creates…"), "men"/"siz" deb emas.
+4. **Tanasiga faqat Claude bilmaydigan narsani yozing.** React nima ekanini tushuntirish shart emas.
+   Bizning `Button` qaysi faylda turishi, `window.confirm` nega ishlatilmasligi kabi narsalarni yozing.
+5. **Ish tartibini ro'yxat qiling** (checklist): Claude qadamlarni tashlab ketmaydi.
+6. **Tekshirish qadamini qo'shing:** `typecheck`, brauzerda ochib ko'rish.
+7. **Uzun qismlarni `reference/` papkasiga ko'chiring** va `SKILL.md`dan havola bering (faqat bir qavat
+   chuqurlikda).
+8. **Sinab ko'ring:** yangi suhbatda haqiqiy vazifa bering ("kontakt o'chirish tugmasini chiroyli qil").
+   Claude skillni o'qidimi, qoidalarga amal qildimi, shuni kuzating. Xato qilsa, skillni tuzating.
+
+## Qo'shimcha frontmatter maydonlari (kerak bo'lganda)
+
+| Maydon | Nima qiladi |
+|---|---|
+| `disable-model-invocation: true` | Claude o'zi chaqirmaydi, faqat siz `/nomi` deb chaqirasiz (deploy kabi xavfli ishlar uchun) |
+| `user-invocable: false` | `/` menyusida ko'rinmaydi, faqat Claude o'zi ishlatadi |
+| `allowed-tools` | skill ishlaganda ruxsat so'ramasdan ishlatiladigan asboblar |
+| `paths` | faqat shu fayllar bilan ishlaganda yoqiladi (masalan `apps/web/**`) |
+
+## Manbalar
+
+- Claude Code skillari: https://code.claude.com/docs/en/skills
+- Skill yozish bo'yicha eng yaxshi amaliyotlar: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+- Anthropic'ning namunaviy skillari (shu jumladan `frontend-design`): https://github.com/anthropics/skills
