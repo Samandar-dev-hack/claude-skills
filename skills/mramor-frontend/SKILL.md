@@ -38,7 +38,9 @@ Copy this checklist and tick it off:
    onClick={async () => (await askConfirm({ text: `«${c.name}» kontakti o'chiriladi.` })) && del.mutate(c)}
    ```
    Default title "Haqiqatan ham o'chirmoqchimisiz?", red "Ha, o'chirish". For a step that is not a
-   deletion: `{ title: 'Ishni boshlaysizmi?', ok: 'Ha, boshlash', tone: 'primary' }`.
+   deletion: `{ title: 'Ishni boshlaysizmi?', ok: 'Ha, boshlash', tone: 'primary' }`. An inline panel that
+   asks for **more than yes/no** (a reason, a choice, a sum — e.g. the client delete panel in `Clients.tsx`,
+   the usta's start/finish panel in `Usta.tsx`) stays inline; a plain yes/no question is always `askConfirm`.
 4. **Every button that changes data is hidden from the read-only login** (VIEWER, "Foydalanuvchi"):
    `Button` does it by itself; a plain `<button>` / link that changes something needs `className="write-only"`.
    Buttons that only read (print, Excel, back, sign out, Cancel) get `readOnlyOk`. Hiding is a courtesy —
@@ -87,13 +89,18 @@ each has rules of its own (e.g. no prices on usta screens, Leaflet and jsPDF loa
   frosted `glass` cards, gold for the one main action, Playfair Display (`font-serif`) for titles, Inter for
   everything else.
 - One `gold-gel` primary action per view; the rest `variant="secondary"` (`glass-pill`). Red
-  (`variant="danger"`) only for deleting/cancelling.
+  (`variant="danger"`) only for deleting/cancelling. The **selected** state of a chip or filter toggle is also
+  `gold-gel` (see `Chips`) — that marks a choice, not an action, so it does not count against the one primary;
+  pair it with `aria-pressed` and, for a single toggle, a check icon so it is not colour alone.
 - Numbers: `tabular-nums`, right-aligned in rows (`Row`), with units.
 - Empty states and errors say what happened and what to do next, in Uzbek, without apologising.
 - Motion only to show what changed (a window rising, a saved notice); always add a
   `prefers-reduced-motion: reduce` fallback. Example: `.confirm-panel` in `index.css`.
 - Accessibility: icon-only buttons get `aria-label` in Uzbek; modals get `role="dialog"`/`"alertdialog"`,
-  `aria-modal`, close on Esc and on the backdrop, and focus the safe button.
+  `aria-modal`, close on Esc and on the backdrop, and focus the safe button. Toggles expose state
+  (`aria-pressed`, `aria-expanded`); a search box has a label (`aria-label`); meaning is never colour
+  alone (a debt says "qarz", a cancelled row says "Bekor qilingan"); when a form opens, focus its first
+  field. Full WCAG 2.2 / Core Web Vitals checklist: the general `frontend-standard` skill, when installed.
 
 ## Verify
 

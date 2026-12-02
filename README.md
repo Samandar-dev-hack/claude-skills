@@ -2,9 +2,10 @@
 
 Bu repoda Claude Code uchun yozilgan skillarim saqlanadi.
 
-| Skill | Nima qiladi |
-|---|---|
-| [`mramor-frontend`](skills/mramor-frontend/SKILL.md) | Tokzor Mramor web ilovasining (`apps/web`) ekranlarini loyihaning o'z uslubida qurish: komponentlar, ranglar, rollar, o'zbekcha matn, tekshirish |
+| Skill | Nima qiladi | Qayerda ishlaydi |
+|---|---|---|
+| [`frontend-standard`](skills/frontend-standard/SKILL.md) | **Har qanday** loyihada frontendni jahon standartiga moslab qurish va tekshirish: WCAG 2.2 AA (accessibility), Core Web Vitals (LCP, INP, CLS), xavfsizlik (OWASP), formalar, o'zbekcha telefon/sana, SEO, yangi loyiha boshlash | hamma loyihalar (`~/.claude/skills/`) |
+| [`mramor-frontend`](skills/mramor-frontend/SKILL.md) | Tokzor Mramor web ilovasining (`apps/web`) ekranlarini loyihaning o'z uslubida qurish: komponentlar, ranglar, rollar, o'zbekcha matn, tekshirish | faqat Tokzor Mramor loyihasi |
 
 ---
 
@@ -68,14 +69,20 @@ description: Nima qiladi va QACHON ishlatiladi. Claude shu qatorga qarab skillni
 
 ## O'rnatish
 
-Loyihada allaqachon bor. Boshqa kompyuterda yoki boshqa loyihada ishlatish uchun papkani nusxalang:
+**`frontend-standard`** — hamma loyihalarda ishlashi uchun shaxsiy skillar papkasiga nusxalang (bu
+kompyuterda allaqachon o'rnatilgan):
 
 ```bash
 git clone https://github.com/Samandar-dev-hack/claude-skills.git
-cp -r claude-skills/skills/mramor-frontend ~/.claude/skills/
+cp -r claude-skills/skills/frontend-standard ~/.claude/skills/
 ```
 
-Keyin Claude Code'ni qayta oching. Skill ro'yxatda paydo bo'ladi, `/mramor-frontend` bilan chaqiriladi.
+**`mramor-frontend`** — Tokzor Mramor loyihasining o'zida bor (`.claude/skills/`), o'rnatish shart emas.
+
+Keyin Claude Code'ni qayta oching. Skill ro'yxatda paydo bo'ladi, `/frontend-standard` bilan ham chaqiriladi.
+
+**Diqqat:** `description` qatorida `: ` (ikki nuqta + bo'sh joy) bo'lmasin — YAML buziladi va Claude skillni
+**jimgina ko'rmay qoladi**. `frontend-standard` birinchi yozilganda aynan shu xato bo'lgan; sinov uni topdi.
 
 ## Yangi skill yozish tartibi
 
