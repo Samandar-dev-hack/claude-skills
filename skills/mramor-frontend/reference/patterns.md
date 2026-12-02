@@ -1,7 +1,8 @@
 # Code patterns (apps/web)
 
 ## Contents
-- A new page and its route
+- A new page and its route (and every menu that must list it)
+- A list with buttons on each row
 - Reading data
 - Changing data
 - A delete button
@@ -38,8 +39,30 @@ export function ThingsPage() {
 ```
 
 Then add `<Route path="things" element={<ThingsPage />} />` in `App.tsx` inside the `<Layout />` route,
-guarded by role when needed (`{me.role !== 'KEEPER' && <Route … />}`), and a link from `More.tsx` or a tab in
-`components/Layout.tsx` (`KEEPER_TABS`, `VIEWER_TABS`, `OFFICE_TABS`; at most 6 tabs).
+guarded by role when needed (`{me.role !== 'KEEPER' && <Route … />}`), and a way to reach it — **every
+menu that should list it**:
+- phone: an `Item` in `pages/More.tsx` ("Ko'proq"), or a tab in `components/Layout.tsx` (`KEEPER_TABS`,
+  `VIEWER_TABS`, `OFFICE_TABS`; at most 6 tabs);
+- Boshliq on a computer: `moreItems()` in `components/BossDesk.tsx` (the top bar's "Ko'proq" menu — it
+  does **not** read `More.tsx`);
+- Omborchi on a computer: `NAV` in `components/KeeperDesk.tsx`;
+- Usta: `TABS` in `pages/Usta.tsx`.
+
+## A list with buttons on each row
+
+```tsx
+<Card className="divide-y divide-edge p-0!">
+  {items.map((n) => (
+    <div key={n.id} className="flex items-start gap-3 p-4">
+      <div className="min-w-0 flex-1">…</div>
+      {/* icon buttons: Pencil / Trash2, see "A delete button" */}
+    </div>
+  ))}
+</Card>
+```
+
+Rows that only open a page use `List` + `ListLink` instead. `p-0!` is Tailwind 4's important modifier
+(suffix `!`, not the v3 prefix) — needed to beat `Card`'s own `p-4`.
 
 ## Reading data
 
@@ -105,7 +128,8 @@ const desktop = useIsDesktop(); // from '../desktop'
 ```
 
 - Hide a whole block from a role with a condition; hide a single changing button from VIEWER with
-  `write-only` / `Button` (no condition needed).
+  `write-only` / `Button` (no condition needed). A whole **form** that only writes (its inputs too) gets
+  `className="write-only"` on the `<form>`, so VIEWER sees neither the fields nor the button.
 - A computer layout for OWNER/KEEPER is a separate component tree (`BossDesk.tsx`, `KeeperDesk.tsx`);
   phone pages are reused inside it (`boss-page` widens them). Check both when changing a shared page.
 - Money totals are not shown to KEEPER where `docs/PLAN.md` ("Money in the warehouse") says so; the server
