@@ -9,6 +9,7 @@ Bu repoda Claude Code uchun yozilgan va o'rnatgan skillarim saqlanadi.
 | [`mcp-builder`](skills/mcp-builder/SKILL.md) | MCP server yasash (Python/FastMCP yoki Node/TypeScript) va uni sinash. Muallifi Anthropic ([anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/mcp-builder)), litsenziya Apache 2.0 (`LICENSE.txt`) | hamma loyihalar (`~/.claude/skills/`) |
 | [`ponytail`](skills/ponytail/SKILL.md) va 6 ta yordamchisi (`ponytail-audit`, `-review`, `-debt`, `-gain`, `-help`, `-task-to-pr`) | "Dangasa senior dasturchi" rejimi: vazifani eng kichik, lekin to'liq o'zgarish bilan hal qilish; butun repo auditi va o'zgarish review'i. Muallifi Dietrich Gebert ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)), litsenziya MIT (`skills/ponytail/LICENSE`). Faqat skill'lar olingan, plugin hook'lari o'rnatilmagan | hamma loyihalar (`~/.claude/skills/`) |
 | **Context engineering** to'plami, 20 ta skill: `context-fundamentals`, `context-degradation`, `context-compression`, `context-optimization`, `self-managed-context`, `compaction-control-profiling`, `multi-agent-patterns`, `long-horizon-prompting`, `memory-systems`, `tool-design`, `filesystem-context`, `hosted-agents`, `evaluation`, `advanced-evaluation`, `harness-engineering`, `instruction-surface-security`, `project-development`, `bdi-mental-states`, `latent-briefing`, `self-improvement-loops` | AI agent tizimlarini loyihalash: kontekst oynasini boshqarish va siqish, ko'p agentli tizimlar, xotira, tool dizayni, baholash (LLM-as-judge), prompt injection'dan himoya. Muallifi Muratcan Koylan ([muratcankoylan/agent-skills-for-context-engineering](https://github.com/muratcankoylan/agent-skills-for-context-engineering)), litsenziya MIT (har papkada `LICENSE`) | hamma loyihalar (`~/.claude/skills/`) |
+| [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Xatoni tuzatishdan oldin uning asl sababini topish: 4 bosqichli tartib, sababni orqaga kuzatish, qaysi test iz qoldirayotganini topuvchi `find-polluter.sh`. Muallifi Jesse Vincent ([obra/superpowers](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging)), litsenziya MIT (`LICENSE`) | bu kompyuterda Superpowers plugin'i orqali allaqachon bor (`superpowers:systematic-debugging`); bu yerda zaxira nusxa |
 
 ---
 
@@ -97,6 +98,12 @@ cp -r claude-skills/skills/ponytail* ~/.claude/skills/
 ```bash
 cd claude-skills/skills
 cp -r context-* self-managed-context compaction-control-profiling multi-agent-patterns long-horizon-prompting memory-systems tool-design filesystem-context hosted-agents evaluation advanced-evaluation harness-engineering instruction-surface-security project-development bdi-mental-states latent-briefing self-improvement-loops ~/.claude/skills/
+```
+
+**`systematic-debugging`** — Superpowers plugin'i o'rnatilgan bo'lsa shart emas (ikkita bir xil skill bir-biri bilan raqobat qiladi). Plugin'siz kompyuterda:
+
+```bash
+cp -r claude-skills/skills/systematic-debugging ~/.claude/skills/
 ```
 
 **`mramor-frontend`** — Tokzor Mramor loyihasining o'zida bor (`.claude/skills/`), o'rnatish shart emas.
