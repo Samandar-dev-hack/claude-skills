@@ -7,6 +7,7 @@ Bu repoda Claude Code uchun yozilgan va o'rnatgan skillarim saqlanadi.
 | [`frontend-standard`](skills/frontend-standard/SKILL.md) | **Har qanday** loyihada frontendni jahon standartiga moslab qurish va tekshirish: WCAG 2.2 AA (accessibility), Core Web Vitals (LCP, INP, CLS), xavfsizlik (OWASP), formalar, o'zbekcha telefon/sana, SEO, yangi loyiha boshlash | hamma loyihalar (`~/.claude/skills/`) |
 | [`mramor-frontend`](skills/mramor-frontend/SKILL.md) | Tokzor Mramor web ilovasining (`apps/web`) ekranlarini loyihaning o'z uslubida qurish: komponentlar, ranglar, rollar, o'zbekcha matn, tekshirish | faqat Tokzor Mramor loyihasi |
 | [`mcp-builder`](skills/mcp-builder/SKILL.md) | MCP server yasash (Python/FastMCP yoki Node/TypeScript) va uni sinash. Muallifi Anthropic ([anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/mcp-builder)), litsenziya Apache 2.0 (`LICENSE.txt`) | hamma loyihalar (`~/.claude/skills/`) |
+| [`ponytail`](skills/ponytail/SKILL.md) va 6 ta yordamchisi (`ponytail-audit`, `-review`, `-debt`, `-gain`, `-help`, `-task-to-pr`) | "Dangasa senior dasturchi" rejimi: vazifani eng kichik, lekin to'liq o'zgarish bilan hal qilish; butun repo auditi va o'zgarish review'i. Muallifi Dietrich Gebert ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)), litsenziya MIT (`skills/ponytail/LICENSE`). Faqat skill'lar olingan, plugin hook'lari o'rnatilmagan | hamma loyihalar (`~/.claude/skills/`) |
 
 ---
 
@@ -82,6 +83,12 @@ cp -r claude-skills/skills/frontend-standard ~/.claude/skills/
 
 ```bash
 cp -r claude-skills/skills/mcp-builder ~/.claude/skills/
+```
+
+**`ponytail`** — 7 ta papkaning hammasini nusxalang (bu kompyuterda ham o'rnatilgan):
+
+```bash
+cp -r claude-skills/skills/ponytail* ~/.claude/skills/
 ```
 
 **`mramor-frontend`** — Tokzor Mramor loyihasining o'zida bor (`.claude/skills/`), o'rnatish shart emas.
