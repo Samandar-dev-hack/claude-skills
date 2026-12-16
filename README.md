@@ -7,6 +7,7 @@ Bu repoda Claude Code uchun yozilgan va o'rnatgan skillarim saqlanadi.
 | [`frontend-standard`](skills/frontend-standard/SKILL.md) | **Har qanday** loyihada frontendni jahon standartiga moslab qurish va tekshirish: WCAG 2.2 AA (accessibility), Core Web Vitals (LCP, INP, CLS), xavfsizlik (OWASP), formalar, o'zbekcha telefon/sana, SEO, yangi loyiha boshlash | hamma loyihalar (`~/.claude/skills/`) |
 | [`mramor-frontend`](skills/mramor-frontend/SKILL.md) | Tokzor Mramor web ilovasining (`apps/web`) ekranlarini loyihaning o'z uslubida qurish: komponentlar, ranglar, rollar, o'zbekcha matn, tekshirish | faqat Tokzor Mramor loyihasi |
 | [`mcp-builder`](skills/mcp-builder/SKILL.md) | MCP server yasash (Python/FastMCP yoki Node/TypeScript) va uni sinash. Muallifi Anthropic ([anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/mcp-builder)), litsenziya Apache 2.0 (`LICENSE.txt`) | hamma loyihalar (`~/.claude/skills/`) |
+| [`webapp-testing`](skills/webapp-testing/SKILL.md) | Lokal web ilovani Playwright bilan haqiqiy brauzerda sinash: tugmalarni bosish, forma to'ldirish, screenshot, konsol xatolari; `with_server.py` frontend va backend serverlarini o'zi yoqib o'chiradi. Python `playwright` paketi kerak. Muallifi Anthropic ([anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/webapp-testing)), litsenziya Apache 2.0 (`LICENSE.txt`) | hamma loyihalar (`~/.claude/skills/`) |
 | [`ponytail`](skills/ponytail/SKILL.md) va 6 ta yordamchisi (`ponytail-audit`, `-review`, `-debt`, `-gain`, `-help`, `-task-to-pr`) | "Dangasa senior dasturchi" rejimi: vazifani eng kichik, lekin to'liq o'zgarish bilan hal qilish; butun repo auditi va o'zgarish review'i. Muallifi Dietrich Gebert ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)), litsenziya MIT (`skills/ponytail/LICENSE`). Faqat skill'lar olingan, plugin hook'lari o'rnatilmagan | hamma loyihalar (`~/.claude/skills/`) |
 | **Context engineering** to'plami, 20 ta skill: `context-fundamentals`, `context-degradation`, `context-compression`, `context-optimization`, `self-managed-context`, `compaction-control-profiling`, `multi-agent-patterns`, `long-horizon-prompting`, `memory-systems`, `tool-design`, `filesystem-context`, `hosted-agents`, `evaluation`, `advanced-evaluation`, `harness-engineering`, `instruction-surface-security`, `project-development`, `bdi-mental-states`, `latent-briefing`, `self-improvement-loops` | AI agent tizimlarini loyihalash: kontekst oynasini boshqarish va siqish, ko'p agentli tizimlar, xotira, tool dizayni, baholash (LLM-as-judge), prompt injection'dan himoya. Muallifi Muratcan Koylan ([muratcankoylan/agent-skills-for-context-engineering](https://github.com/muratcankoylan/agent-skills-for-context-engineering)), litsenziya MIT (har papkada `LICENSE`) | hamma loyihalar (`~/.claude/skills/`) |
 | [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Xatoni tuzatishdan oldin uning asl sababini topish: 4 bosqichli tartib, sababni orqaga kuzatish, qaysi test iz qoldirayotganini topuvchi `find-polluter.sh`. Muallifi Jesse Vincent ([obra/superpowers](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging)), litsenziya MIT (`LICENSE`) | bu kompyuterda Superpowers plugin'i orqali allaqachon bor (`superpowers:systematic-debugging`); bu yerda zaxira nusxa |
@@ -85,6 +86,13 @@ cp -r claude-skills/skills/frontend-standard ~/.claude/skills/
 
 ```bash
 cp -r claude-skills/skills/mcp-builder ~/.claude/skills/
+```
+
+**`webapp-testing`** — nusxalash va Playwright'ni o'rnatish:
+
+```bash
+cp -r claude-skills/skills/webapp-testing ~/.claude/skills/
+pip install playwright && python -m playwright install chromium
 ```
 
 **`ponytail`** — 7 ta papkaning hammasini nusxalang (bu kompyuterda ham o'rnatilgan):
