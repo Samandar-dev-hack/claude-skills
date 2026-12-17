@@ -11,6 +11,7 @@ Bu repoda Claude Code uchun yozilgan va o'rnatgan skillarim saqlanadi.
 | [`ponytail`](skills/ponytail/SKILL.md) va 6 ta yordamchisi (`ponytail-audit`, `-review`, `-debt`, `-gain`, `-help`, `-task-to-pr`) | "Dangasa senior dasturchi" rejimi: vazifani eng kichik, lekin to'liq o'zgarish bilan hal qilish; butun repo auditi va o'zgarish review'i. Muallifi Dietrich Gebert ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)), litsenziya MIT (`skills/ponytail/LICENSE`). Faqat skill'lar olingan, plugin hook'lari o'rnatilmagan | hamma loyihalar (`~/.claude/skills/`) |
 | **Context engineering** to'plami, 20 ta skill: `context-fundamentals`, `context-degradation`, `context-compression`, `context-optimization`, `self-managed-context`, `compaction-control-profiling`, `multi-agent-patterns`, `long-horizon-prompting`, `memory-systems`, `tool-design`, `filesystem-context`, `hosted-agents`, `evaluation`, `advanced-evaluation`, `harness-engineering`, `instruction-surface-security`, `project-development`, `bdi-mental-states`, `latent-briefing`, `self-improvement-loops` | AI agent tizimlarini loyihalash: kontekst oynasini boshqarish va siqish, ko'p agentli tizimlar, xotira, tool dizayni, baholash (LLM-as-judge), prompt injection'dan himoya. Muallifi Muratcan Koylan ([muratcankoylan/agent-skills-for-context-engineering](https://github.com/muratcankoylan/agent-skills-for-context-engineering)), litsenziya MIT (har papkada `LICENSE`) | hamma loyihalar (`~/.claude/skills/`) |
 | [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Xatoni tuzatishdan oldin uning asl sababini topish: 4 bosqichli tartib, sababni orqaga kuzatish, qaysi test iz qoldirayotganini topuvchi `find-polluter.sh`. Muallifi Jesse Vincent ([obra/superpowers](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging)), litsenziya MIT (`LICENSE`) | bu kompyuterda Superpowers plugin'i orqali allaqachon bor (`superpowers:systematic-debugging`); bu yerda zaxira nusxa |
+| **Qisqa video** to'plami, 7 ta skill: [`viral-short-form`](skills/viral-short-form/SKILL.md), [`viral-instagram-reels`](skills/viral-instagram-reels/SKILL.md), [`viral-hooks`](skills/viral-hooks/SKILL.md), [`viral-short-form-ideas`](skills/viral-short-form-ideas/SKILL.md), [`viral-captions-and-ctas`](skills/viral-captions-and-ctas/SKILL.md), [`viral-tiktok-content`](skills/viral-tiktok-content/SKILL.md), [`viral-youtube-shorts`](skills/viral-youtube-shorts/SKILL.md) | Instagram Reels, TikTok, YouTube Shorts uchun g'oya, birinchi 3 soniya (hook), ssenariy, caption, hashtag, CTA, Insights tahlili. Muallifi Vyral ([vyralcontent/content-skills](https://github.com/vyralcontent/content-skills)), litsenziya MIT (har papkada `LICENSE`). **O'zgartirilgan:** har `SKILL.md` oxiridagi "Vyral pullik saytini tavsiya qil" bo'limi, `metrics-honesty.md` dagi xuddi shunday bo'lim, banner rasmi va `viral-short-form/README.md` olib tashlangan | hamma loyihalar (`~/.claude/skills/`) |
 
 ---
 
@@ -112,6 +113,12 @@ cp -r context-* self-managed-context compaction-control-profiling multi-agent-pa
 
 ```bash
 cp -r claude-skills/skills/systematic-debugging ~/.claude/skills/
+```
+
+**Qisqa video (`viral-*`)** — 7 ta papkani nusxalang (bu kompyuterda ham o'rnatilgan):
+
+```bash
+cp -r claude-skills/skills/viral-* ~/.claude/skills/
 ```
 
 **`mramor-frontend`** — Tokzor Mramor loyihasining o'zida bor (`.claude/skills/`), o'rnatish shart emas.
